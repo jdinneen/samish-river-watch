@@ -3,101 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; connect-src 'self' https://api.waterdata.usgs.gov https://api.water.noaa.gov https://api.tidesandcurrents.noaa.gov https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1218" media="(prefers-color-scheme: dark)">
+  <meta http-equiv="refresh" content="0; url=./preview/">
+  <link rel="canonical" href="https://jdinneen.github.io/samish-river-watch/preview/">
   <title>Samish River Watch</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a5c86'/%3E%3Cpath d='M5 19c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 4 3' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="js/analytics.js"></script>
+  <script src="./redirect.js"></script>
+  <style>
+    body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 2rem 1rem; text-align: center; }
+    a { font-weight: 600; }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#status" id="skip-link"></a>
-
-  <header class="topbar" role="banner">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <div class="brand-text">
-        <h1 id="app-name" class="brand-name">Samish River Watch</h1>
-        <p id="app-place" class="brand-place">Samish River at Burlington</p>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button type="button" class="icon-btn" id="btn-refresh"></button>
-      <button type="button" class="icon-btn" id="btn-theme"></button>
-    </div>
-  </header>
-
-  <div id="banner" class="banner" hidden></div>
-
-  <main id="main" class="layout" aria-busy="true">
-    <div class="col col-summary">
-      <section id="status" class="card status-card" aria-labelledby="status-h" tabindex="-1">
-        <h2 id="status-h" class="sr-only"></h2>
-        <div class="status-row">
-          <span id="status-icon" class="status-icon" aria-hidden="true"></span>
-          <p id="status-sentence" class="status-sentence" aria-live="polite" aria-atomic="true">
-            <span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span>
-          </p>
-        </div>
-        <p id="status-fresh" class="meta status-fresh"></p>
-      </section>
-
-      <section id="crest" class="card crest-card" aria-labelledby="crest-h" hidden>
-        <div class="card-head">
-          <h2 id="crest-h" class="card-title"></h2>
-          <button type="button" id="crest-info" class="info-btn"></button>
-        </div>
-        <div id="crest-body"></div>
-      </section>
-
-      <section id="rise" class="card rise-card" aria-labelledby="rise-h">
-        <div class="card-head">
-          <h2 id="rise-h" class="eyebrow"></h2>
-          <button type="button" id="rise-info" class="info-btn"></button>
-        </div>
-        <div id="rise-body"><span class="sk sk-block"></span></div>
-      </section>
-
-      <section id="feeds" class="card feeds-card" aria-labelledby="feeds-h">
-        <h2 id="feeds-h" class="sr-only"></h2>
-        <button type="button" id="feeds-toggle" class="feeds-toggle" aria-expanded="false" aria-controls="feeds-panel"></button>
-        <div id="feeds-panel" class="feeds-panel" hidden></div>
-      </section>
-    </div>
-
-    <div class="col col-detail">
-      <section id="chart-card" class="card chart-card" aria-labelledby="chart-h">
-        <h2 id="chart-h" class="card-title"></h2>
-        <div id="chart-readout" class="readout" aria-live="polite" aria-atomic="true"></div>
-        <div id="chart-host" class="chart-host" tabindex="0" role="group" aria-roledescription="chart" aria-describedby="chart-summary chart-keys"><span class="sk sk-chart"></span></div>
-        <p id="chart-panels-note" class="meta panels-note" hidden></p>
-        <div id="chart-legend" class="legend"></div>
-        <div id="chart-basis" class="basis-pop" hidden></div>
-        <p id="chart-range-note" class="note range-note" hidden></p>
-        <div id="chart-crest" class="chart-crest" hidden></div>
-        <p id="chart-summary" class="sr-only"></p>
-        <p id="chart-keys" class="sr-only"></p>
-        <details id="chart-table" class="table-details">
-          <summary id="chart-table-summary"></summary>
-          <div id="chart-table-body" class="table-body"></div>
-        </details>
-      </section>
-    </div>
-  </main>
-
-  <footer class="footer" role="contentinfo">
-    <nav id="footer-nav" class="footer-nav"></nav>
-    <p id="footer-note" class="meta">Planning view for Taylor Shellfish. Not official. Closure status comes only from the Washington State Department of Health. It claims no forecast skill and sends no messages.</p>
-  </footer>
-
-  <dialog id="sheet-how" class="sheet" aria-labelledby="sheet-how-h"></dialog>
-  <dialog id="sheet-limits" class="sheet" aria-labelledby="sheet-limits-h"></dialog>
-
-  <noscript><p class="noscript">Samish River Watch needs JavaScript to read the river feeds.</p></noscript>
-  <script type="module" src="js/app.js"></script>
+  <p>Samish River Watch has moved.</p>
+  <p><a href="./preview/">Open Samish River Watch</a></p>
 </body>
 </html>
